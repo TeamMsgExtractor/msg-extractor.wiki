@@ -1,0 +1,24 @@
+You can install using pip:
+
+-  Pypi
+
+.. code:: bash
+
+       pip install extract-msg
+
+-  Github
+
+.. code:: sh
+
+     pip install git+https://github.com/mattgwwalker/msg-extractor
+
+or you can include this in your list of python dependencies with:
+
+.. code:: python
+
+   # setup.py
+
+   setup(
+       ...
+       dependency_links=['https://github.com/mattgwwalker/msg-extractor/zipball/master'],
+   )
