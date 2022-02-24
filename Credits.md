@@ -1,6 +1,6 @@
 **Matthew Walker** - Original developer and owner
 
-**Ken Peterson (The Elemental of Creation)** - Principle programmer, manager, MSG file "expert"
+**Destiny Peterson (The Elemental of Destruction)** - Principle programmer, manager, MSG file "expert"
 
 **JP Bourget** - Senior programmer, readability and organization expert, secondary manager
 
