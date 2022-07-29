@@ -15,6 +15,6 @@ TODO:
 * Add handling for embedded msg files on signed messages.
     * Add option to, where possible, save raw MSG files instead of just always saving the embedded ones. This would end up sort of acting like the `skipEmbedded` option of `Attachment.save`. This means that embedded MSG files on a signed message would definitely be saved, even if regular embedded MSG files cannot
 * Do *something* about the special attachments. Easiest solution would be to completely ignore them and just give the user a message about that.
-    * Current solution (will be added in 0.37.0) is to add an option to just blatantly ignore them to `MSGFile.save` and the command line. This is not the preferred solution.
+    * Current solution (added in 0.36.1) is to add an option to just blatantly ignore them to `MSGFile.save` and the command line. This is not the preferred solution.
     * Preferred solution would be a way to handle *at least* outlook signatures in a way that makes sense. Unfortunately *nothing* about it is clear and Microsoft has decided to keep the implementation close to their chest as far as I can tell, so this may not be possible. 
 * Fix issue with RTF saving. Current header injection methods mean that it is possible for the header to be in an invalid location, causing the RTF stream to be invalid. This will likely require actually writing some form of parser to update the RTF and inject the header. So long as modifications to the RTF lead to the exact same graphical output, I don't think it would be a big deal for the code to modify it.
