@@ -20,7 +20,7 @@ with extract_msg.openMsg('path/to/msg/file.msg') as msg:
 ```
 `openMsg` takes a filename for its first argument. It can also the raw bytes that would make up an MSG file or a file-like object. File-like objects at minimum will require a `read`, `seek`, `tell`, and `close` method. The `read` method MUST return bytes and MUST return at most the number of bytes requested.
 ## Saving
-Not all classes support saving. If you try to call a save function when a class doesn't have it, the function will raise a `NotImplementedError`. Currently the only class that supports saving is the `Message` class. This function requires no arguments, but it is likely that you will want to use some of them. The function also returns a reference to the current instance, allowing for you to chain certain functions directly.
+While most of the classes support saving, not all of them do. If you try to call a save function when a class doesn't have it, the function will raise a `NotImplementedError`. The `save` function requires no arguments, but it is likely that you will want to use some of them. The function also returns a reference to the current instance, allowing for you to chain certain functions directly.
 ```py
 msg.save()
 ```
