@@ -22,7 +22,7 @@ MSG files can be closed in the same way that a normal file can, simply using the
 msg.close()
 ```
 
-MSGFile, the base class for all MSG file types, supports the `__enter__` and `__exit__` magic functions, allowing you to use the `with` context manager with them. At the end of the `with` context manager, the file will automatically be closed.
+`MSGFile`, the base class for all MSG file types, supports the `__enter__` and `__exit__` magic functions, allowing you to use the `with` context manager with them. At the end of the `with` context manager, the file will automatically be closed.
 
 ```py
 with extract_msg.openMsg('path/to/msg/file.msg') as msg:
@@ -39,7 +39,11 @@ While most of the classes support saving, not all of them do. If you try to call
 msg.save()
 ```
 
-Additionally, MSGFile has the `saveAttachments` method
+Additionally, `MSGFile` has the `saveAttachments` method. This will, by default, save all attachments to the current directory. See the section in Intermediate Usage for more information on customizing this function.
+
+```py
+msg.saveAttachments()
+```
 
 # Intermediate Usage
 
