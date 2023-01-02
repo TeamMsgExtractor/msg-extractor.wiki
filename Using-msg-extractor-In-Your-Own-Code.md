@@ -39,7 +39,7 @@ While most of the classes support saving, not all of them do. If you try to call
 msg.save()
 ```
 
-Additionally, `MSGFile` has the `saveAttachments` method. This will, by default, save all attachments to the current directory. See the section in Intermediate Usage for more information on customizing this function.
+Additionally, `MSGFile` has the `saveAttachments` method. This will, by default, save all attachments to the current directory. See the section in Intermediate Usage for more information on customizing this method.
 
 ```py
 msg.saveAttachments()
@@ -47,7 +47,7 @@ msg.saveAttachments()
 
 # Intermediate Usage
 
-While the previous section covered the absolute basics of using the module, this section will go over slightly more in depth usage, much of which is going over the advanced details of the functions mentioned in the Basic Usage section.
+While the previous section covered the absolute basics of using the module, this section will go over slightly more in depth usage, much of which is going over the advanced details of the functions/methods mentioned in the Basic Usage section.
 
 ## Opening and Closing an MSG File
 
@@ -76,3 +76,42 @@ Arguments for subclasses of `MessageBase`:
 Arguments for subclasses of `MessageSignedBase`:
 * `recipientSeparator`: The separator string to use between recipients. 
 * `signedAttachmentClass`: Like `attachmentClass`, except specifically used for handling signed attachments. Defaults to the `SignedAtttachment` class.
+
+## Saving
+
+Saving is, unfortunately, a rather complicated ordeal with a lot of ways to customize it. The save method, where implemented, will accept a number of keyword arguments, many of which will be passed down, without modification, to it's attachments and embedded MSG files. Additionally, the `saveAttachments` method will pass down it's keyword arguments to the attachments. Below is a series of lists containing the various arguments and where they are used. Like before, arguments with a \* after then will not be preserved (they either get removed or modified) when being passed to the next save function (with the exception being when calling `saveAttachments` which does not directly modify or remove any arguments). The only note is the `zip` argument, which gets converted to the instance when passed down should a path be provided.
+
+Arguments for `MSGFile.saveAttachments` and `MessageBase.save`:
+
+* `skipHidden`: If set to `True`, skips any attachments marked as being hidden from being saved. This is mostly for attachments that get embedded into the text. Default is `False`.
+
+Arguments for `MessageBase.save` and `Attachment.save`:
+
+* `zip`\*: If set, indicates that the data should be set to a zip file. Value *must* be a path, `zipfile.ZipFile` instance, or be a object that fulfils the following criteria:
+    * Has an open method that accepts either a `str` or `zipfile.ZipInfo` for the path, and supports the modes `"r"` and `"w"` for reading and writing bytes, respectively.
+    * Has a `namelist` method which takes no arguments and returns a list of strings representing the paths of all the files (and folders, if any empty folders exist) in the "zip file". This is to handle name collisions.
+* `customFilename`\*: The name to use for the file (in the case of attachments) or the folder (in the case of MSG files) being saved.
+* `customPath`\*: The directory to create the file or folder inside of. If using a zip file for saving, this will be the location inside of it to use.
+* `maxNameLength`: will force all file names to be shortened to fit in the space (with the extension included in the length). If a number is added to the directory that will not be included in the length, so it is recommended to plan for up to 5 characters extra to be a part of the name. Default is 256.
+
+Arguments for `MessageBase.save`:
+
+* `json`: Enables saving the body (and some other data) in a JSON format. Incompatible with other saving formats.
+* `html`: Enables saving the body in HTML format. Incompatible with other saving formats.
+* `rtf`: Enables saving the body in RTF format. Incompatible with other saving formats.
+* `raw`: Saves the MSG file as a zip file containing all of it's streams and storages. Incompatible with other saving formats.
+* `pdf`: Enables saving the body as a PDF file. Requires (currently) an install of wkhtmltopdf and that the `html` argument would be valid. Incompatible with other saving formats.
+* `allowFallback`: Allows for the save method to pick the best method to save the data if it is unable to save it in the format requested.
+* `preparedHtml`: Prepares the HTML body a little bit before it is given to the save method. This requires the `html` argument to have an effect, and is automatically set to `True` if `pdf` is set to `True`.
+* `useMsgFilename`: Tells the save Method to use the `filename` property of the MSG file for the name of the output folder.
+* `attachmentsOnly`: Skip saving the body in each MSG file, only saving the attachments.
+* `skipBodyNotFound`: If set to `True`, skips saving the body if no valid format can be found given the other arguments.
+* `saveHeader`: If set to `True`, the header is saved as a separate file.
+* `charset`: If `preparedHtml` is `True` (or will be based on other options), the charset to use for the `Content-Type` meta tag to insert. Set to `None` or an empty string to skip inserting the tag.
+* `wkPath`: If `pdf` is `True`, the path to use (instead of looking for it) for the `wkhtmltopdf` executable that will be used for converting the HTML body to PDF.
+* `wkOptions`: A list or list-like object containing `str` and `bytes` instances. These will be the additional options passed to the `wkhtmltopdf` executable.
+
+Arguments for `Attachment.Save`:
+* `skipEmbedded`: If set to `True`, embedded MSG file attachments will be skipped entirely from saving.
+* `contentId`: If set the `True`, uses the content ID as the name to save with, if available.
+* `extractEmbedded`: If set to `True`, embedded MSG files will be saved as a new MSG file, as if they were simply attached to the original as bytes. 
