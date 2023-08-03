@@ -53,28 +53,28 @@ While the previous section covered the absolute basics of using the module, this
 
 The `openMsg` function takes a number of keyword arguments that can allow you to customize the way it (and the MSGFile instance it produces) behaves. The first and most important keyword argument is `strict`. If this is set to `False`, the function will return an instance of MSGFile (not a subclass) in the event that it cannot find a more suitable class to open it with. This allows your code to have at least minimal support for a file that would otherwise not be supported, so long as it uses the MSG standard. This argument is set to `True` by default.
 
-While `strict` customizes the behavior of `openMsg` directly, it *also* affects the behavior of attachments that are, themselves, embedded MSG files. While normally an unsupported embedded MSG file would be a source of `NotImplementedError`s, `strict` will stop those. This is because all keyword arguments given to `openMsg` are given to the MSGFile when it is opened, and these keyword arguments (with the exception of those noted below) get used when opening an embedded MSG file.
+While `strict` customizes the behavior of `openMsg` directly, it *also* affects the behavior of attachments that are, themselves, embedded MSG files. While normally an unsupported embedded MSG file would be a source of `NotImplementedError`s, `strict` will stop those. This is because all keyword arguments given to `openMsg` are given to the `MSGFile` when it is opened, and these keyword arguments (with the exception of those noted below) get used when opening an embedded MSG file.
 
-The rest of the keyword arguments are exclusively used for customizing the behavior of the class used to open the MSGFile, and their descriptions are as follows, with an \* marking those that do not apply to embedded MSG files of the file you are opening.
+The rest of the keyword arguments are exclusively used for customizing the behavior of the class used to open the `MSGFile`, and their descriptions are as follows, with an \* marking those that do not apply to embedded MSG files of the file you are opening.
 
-Arguments for all MSGFiles:
+Arguments for all `MSGFile`s:
 
 * `prefix`\*: An advanced argument that is used internally for handling embedded MSG files. The value tells the code where to find the directory containing the data for the embedded MSG file. If you know exactly where in the main MSG file your desired file is and want to reduce the number of MSGFile instances produces, then this argument is for you. Otherwise, this should probably be left alone.
 * `parentMsg`\*: Another advanced argument that is used internally for handling embedded MSG files. It's used for ensuring that only one OleFileIO instance is created when opening an `MSGFile` (except in the case of signed messages, where embedded MSG files are not stored in the same way) and for syncing the named properties. Embedded MSG files have the details of the named properties stored in the top level MSG file, which reduces the data for shared streams. This also means that we can get away with parsing that data once and sharing the result. It is not recommended to *ever* set this yourself outside of the internal code.
-* `attachmentClass`: The class the `MSGFile` will use for attachments, should they be supported by it. If not set, the default `Attachment` class will be used. If you need to change the behavior of the `Attachment` class in any way for your file, this is the way to do it.
+* `initAttachment`: The method used when creating an attachment for an MSG file. MUST be a function that takes 2 arguments (the `MSGFile` instance and the directory in the MSG file where the attachment is) and returns an instance of `AttachmentBase`.
 * `delayAttachments`: Delays the initialization of attachments until the user attempts to retrieve them. Setting this to `True` is one of the ways MSG files with bad/unsupported attachments can be loaded.
 * `filename`: The filename to be used by default when saving. This is related to specific save arguments. If the argument used to open the MSG file is an actual path, this will default to that path.
-* `attachmentErrorBehavior`: The behavior to use in the event of an error when parsing the attachments. Should be an int or an instance of `extract_msg.enums.AttachErrorBehavior`. This is the other method of opening an MSG file with bad/unsupported attachments.
+* `errorBehavior`: The behavior to use in the event of certain types of errors. Should be an instance of `extract_msg.enums.ErrorBehavior`. This is the other method of opening an MSG file with bad/unsupported attachments.
 * `overrideEncoding`: An encoding to use that overrides the value that is found in the MSG file. This is used if something is wrong with the value in the file that causes issues decoding the data, including no value being set. If you have manually set this and are getting encoding errors, do not report them.
+* `treePath`\*: The path, as a tuple of `weakref.ReferenceType`s, to the parent of the `MSGFile` instance. This is used for the generation of the `treePath` property and SHOULD NOT be set manually.
+* `insecureFeatures`: An instance of `extract_msg.enums.InsecureFeatures` that specifies if certain insecure features should be enabled. These features should only be used on data that you trust.
 
 Arguments for subclasses of `MessageBase`:
 
 * `recipientSeparator`: The separator string to use between recipients. 
-* `ignoreRtfDeErrors`: If set to `True`, tells the code to silently ignore any errors from the RTFDE module. RTFDE is used for extracting encapsulated HTML from the RTF body should no HTML body be found, however it is not perfect. Currently there are several critical errors, and the last commit was in January 2022. The developer is working on fixing many of these errors with a significant rewrite, but until then this argument can be used to try to work around it. Alternatively, the next argument can be used to override how deencapsulation works.
 * `deencapsulationFunc`: A callable that will override the way that HTML/text is deencapsulated from the RTF body. This function must take exactly 2 arguments, the first being the RTF body from the message (a `bytes` instance) and the second being an instance of the enum `extract_msg.enums.DeencapType` which will tell the function what data has been requested. This function *must* return a string if the requested data is text, otherwise it *must* return bytes for the HTML. If an error occurs, the function *must* return either None or raise one of the appropriate exceptions from `extract_msg.exceptions` to signify what happened. If any other exceptions are thrown, they will *not* be caught by the class.
 
 Arguments for subclasses of `MessageSignedBase`:
-* `recipientSeparator`: The separator string to use between recipients. 
 * `signedAttachmentClass`: Like `attachmentClass`, except specifically used for handling signed attachments. Defaults to the `SignedAtttachment` class.
 
 ## Saving
@@ -85,7 +85,7 @@ Arguments for `MSGFile.saveAttachments` and `MessageBase.save`:
 
 * `skipHidden`: If set to `True`, skips any attachments marked as being hidden from being saved. This is mostly for attachments that get embedded into the text. Default is `False`.
 
-Arguments for `MessageBase.save` and `Attachment.save`:
+Arguments for `MessageBase.save` and `AttachmentBase.save`:
 
 * `zip`\*: If set, indicates that the data should be set to a zip file. Value *must* be a path, `zipfile.ZipFile` instance, or be a object that fulfils the following criteria:
     * Has an open method that accepts either a `str` or `zipfile.ZipInfo` for the path, and supports the modes `"r"` and `"w"` for reading and writing bytes, respectively.
