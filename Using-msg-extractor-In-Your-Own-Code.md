@@ -111,7 +111,7 @@ Arguments for `MessageBase.save`:
 * `wkPath`: If `pdf` is `True`, the path to use (instead of looking for it) for the `wkhtmltopdf` executable that will be used for converting the HTML body to PDF.
 * `wkOptions`: A list or list-like object containing `str` and `bytes` instances. These will be the additional options passed to the `wkhtmltopdf` executable.
 
-Arguments for `Attachment.Save`:
+Arguments for `AttachmentBase.Save`:
 * `skipEmbedded`: If set to `True`, embedded MSG file attachments will be skipped entirely from saving.
 * `contentId`: If set the `True`, uses the content ID as the name to save with, if available.
 * `extractEmbedded`: If set to `True`, embedded MSG files will be saved as a new MSG file, as if they were simply attached to the original as bytes. 
