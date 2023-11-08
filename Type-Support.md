@@ -11,6 +11,7 @@ Saving before version 0.35.0 may work for some things, but is not considered com
 |IPM                                                 |`MSGFile`                                         |Open         |0.29.0       |Won't Add   |                |
 |REPORT.*                                            |                                                  |             |             |            |                |
 |IPM.Note.*                                          |`Message`                                         |Full         |0.29.0       |0.29.0      |0.35.0          |
+|IPM.Activity.*                                      |`Journal`                                         |Full         |0.46.0       |0.46.0      |0.46.0          |
 |IPM.Appointment.*                                   |`AppointmentMeeting` (`Appointment` before 0.35.0)|Full         |0.29.0       |0.35.0      |0.35.0          |
 |IPM.Contact.*                                       |                                                  |             |             |            |                |
 |IPM.Distlist.*                                      |`Contact`                                         |Full         |0.29.0       |0.35.0      |0.35.0          |
