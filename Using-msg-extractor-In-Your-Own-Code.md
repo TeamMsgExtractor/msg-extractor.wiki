@@ -15,12 +15,6 @@ It is highly recommended that you do not open an MSG file directly using a class
 ```py
 msg = extract_msg.openMsg('path/to/msg/file.msg')
 ```
-You can also open the msg with errorBehavior switch
-```py
-msg = extract_msg.openMsg('path/to/msg/file.msg', errorBehavior = extract_msg.enums.ErrorBehavior.SUPPRESS_ALL) #suppress all exceptions
-msg = extract_msg.openMsg('path/to/msg/file.msg', errorBehavior = extract_msg.enums.ErrorBehavior.ATTACH_NOT_IMPLEMENTED) #suppress the exception for NotImplementedError.
-
-```
 
 MSG files can be closed in the same way that a normal file can, simply using the `close` method of the class.
 
@@ -75,6 +69,13 @@ Arguments for all `MSGFile`s:
 * `treePath`\*: The path, as a tuple of `weakref.ReferenceType`s, to the parent of the `MSGFile` instance. This is used for the generation of the `treePath` property and SHOULD NOT be set manually.
 * `insecureFeatures`: An instance of `extract_msg.enums.InsecureFeatures` that specifies if certain insecure features should be enabled. These features should only be used on data that you trust.
 
+Sample to open the msg with errorBehavior switch
+```py
+msg = extract_msg.openMsg('path/to/msg/file.msg', errorBehavior = extract_msg.enums.ErrorBehavior.SUPPRESS_ALL) #suppress all exceptions
+msg = extract_msg.openMsg('path/to/msg/file.msg', errorBehavior = extract_msg.enums.ErrorBehavior.ATTACH_NOT_IMPLEMENTED) #suppress the exception for NotImplementedError.
+
+```
+
 Arguments for subclasses of `MessageBase`:
 
 * `recipientSeparator`: The separator string to use between recipients. 
@@ -121,3 +122,13 @@ Arguments for `AttachmentBase.Save`:
 * `skipEmbedded`: If set to `True`, embedded MSG file attachments will be skipped entirely from saving.
 * `contentId`: If set the `True`, uses the content ID as the name to save with, if available.
 * `extractEmbedded`: If set to `True`, embedded MSG files will be saved as a new MSG file, as if they were simply attached to the original as bytes. 
+
+
+Sample to save the attachment to c:\temp folder and attachment email as a msg file and skip Hidden Attachment
+```py
+msg = extract_msg.openMsg(filename)      #filename including path
+count = sum(not att.hidden for att in msg.attachments) # count the total number of attachment
+msg.saveAttachments(customPath=r'C:\temp', extractEmbedded=True, skipHidden = True)
+		
+```
+
