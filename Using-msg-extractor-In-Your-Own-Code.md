@@ -15,6 +15,12 @@ It is highly recommended that you do not open an MSG file directly using a class
 ```py
 msg = extract_msg.openMsg('path/to/msg/file.msg')
 ```
+You can also open the msg with errorBehavior switch
+```py
+msg = extract_msg.openMsg('path/to/msg/file.msg', errorBehavior = extract_msg.enums.ErrorBehavior.SUPPRESS_ALL) #suppress all exceptions
+msg = extract_msg.openMsg('path/to/msg/file.msg', errorBehavior = extract_msg.enums.ErrorBehavior.ATTACH_NOT_IMPLEMENTED) #suppress the exception for NotImplementedError.
+
+```
 
 MSG files can be closed in the same way that a normal file can, simply using the `close` method of the class.
 
